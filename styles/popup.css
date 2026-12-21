@@ -1,0 +1,187 @@
+/* Source of src/popup/popup.css. Rebuild with `pnpm css`. The button rules
+ * come from Basecoat (MIT). */
+@import "./base.css";
+@import "./theme-brand.css";
+
+/* Button */
+@layer components {
+  .btn {
+    @apply inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0;
+  }
+  .btn:has(> input:is([type='checkbox'], [type='radio'])) {
+    @apply relative;
+  }
+  .btn > input:is([type='checkbox'], [type='radio']) {
+    @apply sr-only;
+  }
+  @media (forced-colors: active) {
+    .btn:has(> input:checked)::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 2px solid Highlight;
+      pointer-events: none;
+    }
+    .btn:focus-visible,
+    .btn:has(> input:focus-visible) {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+  }
+  .btn:has(> input:disabled) {
+    @apply pointer-events-none opacity-50;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply rounded-md border border-transparent bg-clip-padding text-sm font-medium focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4;
+  }
+
+  .btn:not([data-size]),
+  .btn[data-size='default'] {
+    @apply h-9 gap-1.5 px-2.5 has-[[data-icon='inline-end']]:pe-2 has-[[data-icon='inline-start']]:ps-2;
+  }
+
+  .btn[data-size='xs'] {
+    @apply h-6 gap-1 px-2 text-xs rounded-[min(var(--radius-md),8px)] [&_svg:not([class*='size-'])]:size-3 has-[[data-icon='inline-end']]:pe-1.5 has-[[data-icon='inline-start']]:ps-1.5;
+  }
+
+  .btn[data-size='sm'] {
+    @apply h-8 gap-1 px-2.5 rounded-[min(var(--radius-md),10px)] has-[[data-icon='inline-end']]:pe-1.5 has-[[data-icon='inline-start']]:ps-1.5;
+  }
+
+  .btn[data-size='lg'] {
+    @apply h-10 gap-1.5 px-2.5 has-[[data-icon='inline-end']]:pe-2 has-[[data-icon='inline-start']]:ps-2;
+  }
+
+  .btn[data-size='icon'] {
+    @apply size-9;
+  }
+
+  .btn[data-size='icon-xs'] {
+    @apply size-6 rounded-[min(var(--radius-md),8px)] [&_svg:not([class*='size-'])]:size-3;
+  }
+
+  .btn[data-size='icon-sm'] {
+    @apply size-8 rounded-[min(var(--radius-md),10px)];
+  }
+
+  .btn[data-size='icon-lg'] {
+    @apply size-10;
+  }
+
+  .btn:not([data-variant]),
+  .btn[data-variant='primary'] {
+    @apply bg-primary text-primary-foreground hover:bg-primary/80;
+  }
+
+  .btn[data-variant='secondary'] {
+    @apply bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground;
+  }
+
+  .btn[data-variant='outline'] {
+    @apply border-border bg-background shadow-xs hover:bg-muted hover:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground;
+  }
+
+  .btn[data-variant='ghost'] {
+    @apply hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground;
+  }
+
+  .btn[data-variant='link'] {
+    @apply text-primary underline-offset-4 hover:underline;
+  }
+
+  .btn[data-variant='destructive'] {
+    @apply bg-destructive/10 text-destructive hover:bg-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40;
+  }
+
+  .btn:has(> input:checked) {
+    @apply bg-muted text-foreground hover:bg-muted dark:bg-muted dark:hover:bg-muted;
+  }
+  .btn:has(> input:focus-visible) {
+    @apply border-ring ring-ring/50 ring-[3px] dark:border-ring;
+  }
+
+}
+
+@theme {
+  --font-sans: system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+}
+
+@layer components {
+  html { color-scheme: light dark; accent-color: var(--primary); scrollbar-gutter: auto; }
+  html, body { width: 280px; margin: 0; }
+  body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); font-size: 13px; line-height: 1.5; }
+
+  /* The first-run view is the same document opened in a tab, where 280px of
+     content stranded in the top-left corner would look broken. */
+  html:has(> body.welcome), body.welcome { width: auto; }
+  body.welcome main {
+    max-width: 30rem;
+    margin: clamp(1rem, 10vh, 5rem) auto;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--card);
+  }
+  body.welcome h1 { font-size: 22px; letter-spacing: -0.02em; }
+  body.welcome p:not(.fine) { font-size: 15px; }
+
+  main { padding: 16px; }
+  h1 { margin: 0 0 10px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+  p { margin: 0 0 12px; color: var(--foreground-soft); }
+  code { padding: 0.05em 0.3em; border-radius: 3px; background: var(--brand-soft); color: var(--foreground); font-family: var(--font-mono); font-size: 0.92em; }
+  a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+  a:focus-visible, summary:focus-visible, input:focus-visible { border-radius: 3px; outline: 2px solid var(--ring); outline-offset: 2px; }
+
+  .view { animation: view-in 140ms ease-out; }
+
+  .btn { width: 100%; }
+  .btn + .btn { margin-top: 8px; }
+
+  /* Pulses while the sign-in window is open, so a popup that can't show
+     progress any other way still looks alive. */
+  .btn.busy { animation: pulse 1.4s ease-in-out infinite; }
+
+  .account { margin: 0 0 12px; padding: 9px 11px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); font-size: 12px; }
+  .account > div { display: flex; justify-content: space-between; gap: 10px; }
+  .account > div + div { margin-top: 4px; }
+  .account dt { color: var(--muted-foreground); }
+  .account dd { margin: 0; overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+
+  .toggle { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; color: var(--foreground-soft); font-size: 12px; cursor: pointer; }
+  /* An author `display` beats the UA sheet's `[hidden]`, so without this the
+     row renders "Pause on" with no site and a checkbox nobody wired up. */
+  .toggle[hidden] { display: none; }
+  .toggle input { margin: 0; cursor: pointer; }
+  .toggle #pause-origin { color: var(--foreground); font-weight: 600; }
+
+  .fine { font-size: 12px; }
+  #msg + .fine { margin-top: 14px; }
+  details { margin: 10px 0 0; }
+  summary { padding: 4px 0; color: var(--muted-foreground); cursor: pointer; user-select: none; }
+  details[open] > summary { color: var(--foreground); }
+  details ul { margin: 6px 0; padding-left: 20px; list-style: disc; color: var(--foreground-soft); font-size: 11px; }
+  details li { margin: 2px 0; }
+
+  .err, .ok, .info { margin: 10px 0; font-size: 12px; }
+  .err { padding: 8px 10px; border: 1px solid color-mix(in srgb, var(--err-border) 45%, transparent); border-radius: var(--radius-lg); background: var(--err-bg); color: var(--err-ink); }
+  .err .detail { display: block; margin-top: 4px; padding: 0; background: none; color: inherit; font-size: 11px; overflow-wrap: anywhere; }
+  .info { color: var(--muted-foreground); }
+  .ok, p.ok-banner { color: var(--ok-ink); }
+  p.ok-banner { margin: 0 0 12px; padding: 8px 10px; border-radius: var(--radius-lg); background: var(--ok-bg); font-size: 12px; }
+}
+
+@keyframes view-in {
+  from { opacity: 0; transform: translateY(2px); }
+}
+@keyframes pulse { 50% { opacity: 0.72; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

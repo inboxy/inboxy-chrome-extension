@@ -1,0 +1,25 @@
+/* Shared by every entry file: layer order, Tailwind, and Basecoat's base. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "../node_modules/basecoat-css/dist/base/base.css";
+
+/* Basecoat switches on html.dark. We follow the OS and ship no toggle
+ * script, so redefine its variant. Must come after the import above. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@layer base {
+  html {
+    color-scheme: light dark;
+    scroll-behavior: auto;
+    /* Pages that don't overflow shouldn't shift sideways against ones that do. */
+    scrollbar-gutter: stable;
+  }
+  body {
+    overscroll-behavior: auto;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+}

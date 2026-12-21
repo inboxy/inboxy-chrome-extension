@@ -1,0 +1,77 @@
+/* inboxy.net: cream paper, burnt orange. Light primary and muted-foreground
+ * are slightly darker than the original brand values (#b85c00, #7a746b),
+ * which fell just short of 4.5:1 on cream. */
+:root {
+  --radius: 0.625rem;
+  --background: #fbf9f5;
+  --foreground: #1f1d1a;
+  --foreground-soft: #4a4640;
+  --card: #ffffff;
+  --card-foreground: #1f1d1a;
+  --popover: #ffffff;
+  --popover-foreground: #1f1d1a;
+  --primary: #a95400;
+  --primary-foreground: #ffffff;
+  --brand-soft: #fff2e1;
+  --secondary: #f3eee4;
+  --secondary-foreground: #1f1d1a;
+  --muted: #f3eee4;
+  --muted-foreground: #6b655c;
+  --accent: #f3eee4;
+  --accent-foreground: #1f1d1a;
+  --destructive: #b42525;
+  --border: #e9e3d8;
+  --input: #d9d1c2;
+  --ring: #b85c00;
+
+  --ok-bg: #eef7ed;
+  --ok-border: #2f8a3c;
+  --ok-ink: #1f3d22;
+  --err-bg: #fdecec;
+  --err-border: #c53030;
+  --err-ink: #7d1717;
+  --warn-bg: #fff8e6;
+  --warn-border: #b85c00;
+  --warn-ink: #6b3a00;
+  --info-bg: #eff6ff;
+  --info-border: #2563eb;
+  --info-ink: #1e3a6e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #161412;
+    --foreground: #f3ece0;
+    --foreground-soft: #c8c0b2;
+    --card: #1d1b18;
+    --card-foreground: #f3ece0;
+    --popover: #1d1b18;
+    --popover-foreground: #f3ece0;
+    --primary: #ff9a3c;
+    --primary-foreground: #1f1206;
+    --brand-soft: #2a1c0c;
+    --secondary: #2a2621;
+    --secondary-foreground: #f3ece0;
+    --muted: #2a2621;
+    --muted-foreground: #a39a8b;
+    --accent: #2a2621;
+    --accent-foreground: #f3ece0;
+    --destructive: #f07a7a;
+    --border: #2c2823;
+    --input: #433d35;
+    --ring: #ff9a3c;
+
+    --ok-bg: #16321a;
+    --ok-border: #3aa14c;
+    --ok-ink: #c2e9c8;
+    --err-bg: #3a1717;
+    --err-border: #d44747;
+    --err-ink: #f6c9c9;
+    --warn-bg: #36280c;
+    --warn-border: #cf8a2a;
+    --warn-ink: #f3d18a;
+    --info-bg: #14233d;
+    --info-border: #5b93f5;
+    --info-ink: #cfe0ff;
+  }
+}

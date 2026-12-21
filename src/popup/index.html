@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>inboxy</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <!-- Left empty rather than showing "Loading…": the first render lands
+         within a frame, and the flash of placeholder text was more visible
+         than the wait it covered. -->
+    <main id="root"></main>
+
+    <!-- View markup lives here, not as JS template-literal strings, so
+         popup.js never assigns to innerHTML (flagged by addons-linter as an
+         unsafe-assignment pattern even when, as here, the string has no
+         dynamic content). setView() clones these via <template>.content. -->
+
+    <template id="tpl-welcome">
+      <h1>inboxy is installed</h1>
+      <p>One more step: connect this browser to your inboxy account. After
+      that, focusing an email field on any site fills it with a fresh
+      <code>@inboxy.net</code> alias — and the chip in the field lets you
+      swap to your real address or pick a different alias.</p>
+      <button class="btn" id="connect">Connect to inboxy</button>
+      <button class="btn" data-variant="outline" id="open-account">Open inboxy.net</button>
+      <div id="msg" role="status" aria-live="polite"></div>
+      <p class="fine">Nothing leaves your browser until you connect. After
+      that, the only page data inboxy ever receives is the site's domain —
+      never form contents.
+      <a href="https://inboxy.net/help/extension" target="_blank">How it works →</a></p>
+      <details class="fine">
+        <summary>Permissions</summary>
+        <ul>
+          <li><strong>Active tab:</strong> Know which site you're on for per-site pausing.</li>
+          <li><strong>Storage:</strong> Remember your connection and aliases.</li>
+          <li><strong>Identity:</strong> Sign in securely using your inboxy account.</li>
+        </ul>
+      </details>
+    </template>
+
+    <template id="tpl-disconnected">
+      <h1>Connect inboxy</h1>
+      <p>Sign in to start pre-filling email fields with a random
+      <code>@inboxy.net</code> alias.</p>
+      <button class="btn" id="connect">Connect to inboxy</button>
+      <button class="btn" data-variant="outline" id="open-account">Open inboxy.net</button>
+      <div id="msg" role="status" aria-live="polite"></div>
+      <details class="fine">
+        <summary>Permissions</summary>
+        <ul>
+          <li><strong>Active tab:</strong> Know which site you're on for per-site pausing.</li>
+          <li><strong>Storage:</strong> Remember your connection and aliases.</li>
+          <li><strong>Identity:</strong> Sign in securely using your inboxy account.</li>
+        </ul>
+      </details>
+    </template>
+
+    <template id="tpl-connected">
+      <h1 id="connected-title">inboxy</h1>
+      <dl class="account">
+        <div><dt>Account</dt><dd id="acct-email">…</dd></div>
+        <div><dt>Aliases</dt><dd id="acct-count">…</dd></div>
+      </dl>
+      <p class="ok-banner" id="just-connected-msg" hidden>You're all set. Focus
+      an email field on any site and inboxy fills it with a fresh alias.</p>
+      <p id="normal-msg">Focus an email field on any site to fill it with a
+      random alias. Use the chip to swap to your personal email or pick a
+      different alias. Press <code>Alt+Shift+E</code> to reroll.</p>
+      <label class="toggle" id="pause-row" hidden>
+        <input type="checkbox" id="pause" />
+        <span>Pause on <span id="pause-origin"></span></span>
+      </label>
+      <div id="msg" role="status" aria-live="polite"></div>
+      <p class="fine">
+        <a href="https://inboxy.net/account/keys" target="_blank">
+          Revoke this device from your account →
+        </a>
+      </p>
+      <button class="btn" data-variant="outline" id="reset">Forget connection on this device</button>
+    </template>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
